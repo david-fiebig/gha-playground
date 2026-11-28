@@ -22,6 +22,9 @@ public sealed class Polygon(IReadOnlyList<Vector2> vertices)
     public double Perimeter() =>
         Vertices.Select((v, i) => (Vertices[(i + 1) % Vertices.Count] - v).Length).Sum();
 
+    public Vector2 Centroid() =>
+        new(Vertices.Average(v => v.X), Vertices.Average(v => v.Y));
+
     public static Polygon Regular(int sides, double radius) =>
         new(Enumerable.Range(0, sides)
             .Select(i => new Vector2(radius * Math.Cos(2 * Math.PI * i / sides), radius * Math.Sin(2 * Math.PI * i / sides)))
