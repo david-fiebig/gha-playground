@@ -25,4 +25,12 @@ public class CommonTests
 
     [Fact]
     public void Table_has_header() => Assert.StartsWith("Sensor", ReportFormatter.ToTable([]));
+
+    [Fact]
+    public void Markdown_has_header_separator_and_rows()
+    {
+        var lines = ReportFormatter.ToMarkdown([new("a", 1, 1, 1, 0)]).TrimEnd().Split(Environment.NewLine);
+        Assert.Equal(3, lines.Length);
+        Assert.StartsWith("| a |", lines[2]);
+    }
 }
