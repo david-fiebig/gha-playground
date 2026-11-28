@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../Application2.Core/Application2.Core.csproj" />
+    <ProjectReference Include="../../Common/Common.Reporting/Common.Reporting.csproj" />
+  </ItemGroup>
+
+</Project>

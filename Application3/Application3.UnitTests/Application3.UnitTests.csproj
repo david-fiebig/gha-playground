@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="../Application3.Geometry/Application3.Geometry.csproj" />
+  </ItemGroup>
+
+</Project>

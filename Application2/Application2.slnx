@@ -1,0 +1,16 @@
+<Solution>
+  <Folder Name="/Platform/">
+    <Project Path="../Platform/Platform.Core/Platform.Core.csproj" />
+    <Project Path="../Platform/Platform.Mathematics/Platform.Mathematics.csproj" />
+  </Folder>
+  <Folder Name="/Common/">
+    <Project Path="../Common/Common.Domain/Common.Domain.csproj" />
+    <Project Path="../Common/Common.Reporting/Common.Reporting.csproj" />
+  </Folder>
+  <Folder Name="/Application2/">
+    <Project Path="Application2.Core/Application2.Core.csproj" />
+    <Project Path="Application2.IntegrationTests/Application2.IntegrationTests.csproj" />
+    <Project Path="Application2.UnitTests/Application2.UnitTests.csproj" />
+    <Project Path="Application2/Application2.csproj" />
+  </Folder>
+</Solution>

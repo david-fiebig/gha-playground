@@ -1,0 +1,21 @@
+<!--
+  CI build entry point (no global solution needed).
+  Builds every project below the selected area folders in ONE MSBuild invocation:
+
+    dotnet build build.proj -c Release                                  # everything
+    dotnet build build.proj -c Release -p:Areas="Common;Application1"   # only these areas (+ referenced libs)
+
+  Referenced projects from other areas (e.g. Platform libraries) are built automatically,
+  but their test projects are only built when that area is selected.
+-->
+<Project Sdk="Microsoft.Build.Traversal/4.1.0">
+  <PropertyGroup>
+    <Areas Condition="'$(Areas)' == ''">Platform;Common;Application1;Application2;Application3</Areas>
+    <!-- "A;B" -> "A/**/*.csproj;B/**/*.csproj" (intermediate property so ';' splits into list items) -->
+    <_AreaProjectGlobs>$(Areas.Trim().Replace(' ', '').Replace(';', '/**/*.csproj;'))/**/*.csproj</_AreaProjectGlobs>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="$([MSBuild]::Unescape($(_AreaProjectGlobs)))" />
+  </ItemGroup>
+</Project>

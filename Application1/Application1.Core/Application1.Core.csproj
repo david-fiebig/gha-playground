@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="../../Common/Common.Domain/Common.Domain.csproj" />
+    <ProjectReference Include="../../Platform/Platform.Mathematics/Platform.Mathematics.csproj" />
+  </ItemGroup>
+
+</Project>

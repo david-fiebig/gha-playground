@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../Application1.Core/Application1.Core.csproj" />
+    <ProjectReference Include="../../Common/Common.Reporting/Common.Reporting.csproj" />
+  </ItemGroup>
+
+</Project>

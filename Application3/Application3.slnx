@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/Platform/">
+    <Project Path="../Platform/Platform.Core/Platform.Core.csproj" />
+    <Project Path="../Platform/Platform.Mathematics/Platform.Mathematics.csproj" />
+  </Folder>
+  <Folder Name="/Application3/">
+    <Project Path="Application3.Geometry/Application3.Geometry.csproj" />
+    <Project Path="Application3.IntegrationTests/Application3.IntegrationTests.csproj" />
+    <Project Path="Application3.UnitTests/Application3.UnitTests.csproj" />
+    <Project Path="Application3/Application3.csproj" />
+  </Folder>
+</Solution>

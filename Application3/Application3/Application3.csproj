@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../Application3.Geometry/Application3.Geometry.csproj" />
+    <ProjectReference Include="../../Platform/Platform.Core/Platform.Core.csproj" />
+  </ItemGroup>
+
+</Project>
