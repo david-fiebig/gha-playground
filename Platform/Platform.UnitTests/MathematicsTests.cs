@@ -30,4 +30,10 @@ public class MathematicsTests
 
     [Fact]
     public void Result_matches() => Assert.Equal("ok:1", Result<int>.Ok(1).Match(v => $"ok:{v}", e => e));
+
+    [Fact]
+    public void Variance_of_constant_is_zero() => Assert.Equal(0, Statistics.Variance([3, 3, 3]), 10);
+
+    [Fact]
+    public void Variance_is_squared_std_dev() => Assert.Equal(1.25, Statistics.Variance([1, 2, 3, 4]), 10);
 }

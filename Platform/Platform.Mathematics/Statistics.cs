@@ -24,4 +24,10 @@ public static class Statistics
         var mid = sorted.Length / 2;
         return sorted.Length % 2 == 0 ? (sorted[mid - 1] + sorted[mid]) / 2 : sorted[mid];
     }
+
+    public static double Variance(IReadOnlyCollection<double> values)
+    {
+        var sd = StandardDeviation(values);
+        return sd * sd;
+    }
 }
