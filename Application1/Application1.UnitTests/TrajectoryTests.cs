@@ -15,4 +15,8 @@ public class TrajectoryTests
     [Fact]
     public void No_gravity_stops_at_max_steps() =>
         Assert.Equal(50, new TrajectoryCalculator(0).Simulate(new Vector2(1, 1), 0.1, maxSteps: 50).Count);
+
+    [Fact]
+    public void Max_height_is_close_to_analytic() =>
+        Assert.Equal(10 * 10 / (2 * 9.81), new TrajectoryCalculator().MaxHeight(new Vector2(1, 10), 0.0001), 2);
 }

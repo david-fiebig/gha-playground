@@ -23,4 +23,6 @@ public sealed class TrajectoryCalculator(double gravity = 9.81)
         points.Select((p, i) => new Measurement("height", start.AddSeconds(i * dt), p.Y));
 
     public double Range(Vector2 velocity, double dt, int maxSteps = 100_000) => Simulate(velocity, dt, maxSteps)[^1].X;
+
+    public double MaxHeight(Vector2 velocity, double dt) => Simulate(velocity, dt).Max(p => p.Y);
 }
