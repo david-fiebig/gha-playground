@@ -25,15 +25,15 @@ changes ──► build (windows, once) ──► test (matrix, ubuntu, prebuilt
                                                                          └──► ci-result (gate)
 ```
 
-1. **changes**: `.github/scripts/detect-changes.sh` maps changed files to areas:
+1. **changes**: `dorny/paths-filter` (filters with YAML anchors for the dependencies) + a short `jq` step map changed files to areas:
 
    | Changed | Built & tested | Packaged |
    |---|---|---|
    | `Platform/**` | Platform, Common, App1, App2, App3 | App1, App2, App3 |
    | `Common/**` | Common, App1, App2 | App1, App2 |
    | `ApplicationN/**` | ApplicationN | ApplicationN |
-   | `*.md` | nothing | – |
-   | anything else (root props, `.github/`, `build.proj`, …) | everything | all |
+   | `*.props`, `global.json`, `build.proj`, `.github/**` | everything | all |
+   | anything else (e.g. root `README.md`) | nothing | – |
 
    `workflow_dispatch` and the nightly schedule always run everything.
    **Very slow tests** (`Application1.SlowTests`) only run on pushes to `main`, nightly and manual runs.
@@ -50,5 +50,4 @@ Areas="Common;Application1" dotnet build build.proj        # several areas (env 
 dotnet build Application1/Application1.slnx                # via the app solution
 
 dotnet test Platform/bin/Debug/Platform.UnitTests.dll      # run tests from built binaries
-.github/scripts/detect-changes.sh                          # with CHANGED_FILES="Common/x.cs" EVENT_NAME=pull_request BASE_SHA=x
 ```
